@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko" data-lang="ko">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>이병찬 — 커뮤니케이터, 프론트엔드</title>
+  <title>Lee Byeongchan — Communicator, Frontend</title>
   <meta name="description" content="한국어·영어 통번역과 해외 현장 커뮤니케이션 5년. 금융 약관을 쉽게 설명하는 팀 프로젝트 '약관 돋보기'의 프론트엔드를 맡고 있습니다.">
   <link rel="canonical" href="https://shmdbc.github.io/">
   <meta property="og:type" content="website">
@@ -22,11 +22,16 @@
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
+      // Apply a saved choice before the first paint; new visitors see English.
+      try {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'ko' || saved === 'en') { d.lang = saved; d.dataset.lang = saved; }
+      } catch (_) {}
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduce && !location.hash) d.classList.add('intro-on');
     })();
   </script>
-  <script src="main.js?v=20261003b" defer></script>
+  <script src="main.js?v=20261201-en" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span class="ko">본문으로 건너뛰기</span><span class="en" lang="en">Skip to content</span></a>
@@ -49,9 +54,9 @@
     </nav>
 
     <div class="lang" role="group" aria-label="언어 선택" data-label-en="Language">
-      <button type="button" data-set-lang="ko" aria-pressed="true" lang="ko">KO</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false" lang="ko">KO</button>
       <span aria-hidden="true">—</span>
-      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
     </div>
   </header>
 

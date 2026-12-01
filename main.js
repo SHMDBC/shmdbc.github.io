@@ -27,7 +27,7 @@
     labelled.forEach(function (el) { el.dataset.labelKo = el.getAttribute('aria-label'); });
     images.forEach(function (img) { img.dataset.altKo = img.getAttribute('alt'); });
 
-    var titles = { ko: document.title, en: root.dataset.titleEn || 'Lee Byeongchan — Communicator, Frontend' };
+    var titles = { ko: '이병찬 — 커뮤니케이터, 프론트엔드', en: 'Lee Byeongchan — Communicator, Frontend' };
 
     function setLang(lang, save) {
       root.dataset.lang = lang;
@@ -45,7 +45,7 @@
 
     var saved = null;
     try { saved = localStorage.getItem('lang'); } catch (_) {}
-    if (saved === 'en') setLang('en', false);
+    setLang(saved === 'ko' || saved === 'en' ? saved : 'en', false);
 
     buttons.forEach(function (b) {
       // 클릭한 버튼은 화면에 남아 있으므로 포커스가 유지된다
